@@ -1,0 +1,1 @@
+{"issue": "retry_count returns 3 when the config says retries is 0. A value of 0 should be kept."}

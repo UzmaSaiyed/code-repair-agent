@@ -1,0 +1,1 @@
+{"issue": "Cart.total ignores quantities. Two pens at 1.5 each should cost 3.0."}

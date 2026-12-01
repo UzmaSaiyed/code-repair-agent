@@ -1,0 +1,1 @@
+{"issue": "is_valid_email accepts 'asha@' and other broken addresses."}

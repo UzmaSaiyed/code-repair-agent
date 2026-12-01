@@ -1,0 +1,1 @@
+{"issue": "slugify leaves repeated or leading hyphens. 'Rock & Roll' should give 'rock-roll'."}

@@ -1,0 +1,1 @@
+{"issue": "moving_average leaves out the last window. [1, 2, 3, 4] with window 2 should give three values."}

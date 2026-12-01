@@ -1,0 +1,1 @@
+{"issue": "neighbors returns cells outside the grid for cells on the bottom or right edge."}

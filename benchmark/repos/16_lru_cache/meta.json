@@ -1,0 +1,1 @@
+{"issue": "LRUCache removes the wrong item. An item that was just read should be kept."}

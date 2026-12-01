@@ -1,0 +1,98 @@
+{
+  "label": "hard_langgraph_only_r2",
+  "model": "gemini-3.5-flash-lite",
+  "results": [
+    {
+      "repo": "h01_new_items",
+      "outcome": "visible_only",
+      "llm_calls": 1,
+      "seconds": 3.8,
+      "explanations": [
+        "Using a mutable default argument caused the tags list to be shared across multiple function calls, accumulating new tags over time."
+      ]
+    },
+    {
+      "repo": "h02_stay_cost",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 3.8,
+      "explanations": [
+        "The cleaning fee was incorrectly multiplied by the number of nights instead of being added only once."
+      ]
+    },
+    {
+      "repo": "h03_word_wrap",
+      "outcome": "visible_only",
+      "llm_calls": 1,
+      "seconds": 3.6,
+      "explanations": [
+        "The text wrapping logic was incorrectly stripping spaces and accumulating words without correctly accounting for the separating space width during line length checks."
+      ]
+    },
+    {
+      "repo": "h04_interest",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 3.9,
+      "explanations": [
+        "The interest was incorrectly calculated based on the initial principal instead of the updated balance for each year."
+      ]
+    },
+    {
+      "repo": "h05_scheduler",
+      "outcome": "visible_only",
+      "llm_calls": 3,
+      "seconds": 10.8,
+      "explanations": [
+        "The overlaps function was called with strict checking, causing back-to-back meetings to be incorrectly flagged as conflicts.",
+        "The overlaps function does not accept a strict keyword argument, causing a TypeError when called with strict=False.",
+        "Back-to-back meetings share an endpoint but do not overlap, so we implemented interval checking that permits touching boundaries."
+      ]
+    },
+    {
+      "repo": "h06_settings_parser",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 4.2,
+      "explanations": [
+        "The split method was splitting on all equals signs instead of only the first one."
+      ]
+    },
+    {
+      "repo": "h07_rate_limiter",
+      "outcome": "visible_only",
+      "llm_calls": 1,
+      "seconds": 4.1,
+      "explanations": [
+        "The limit check used strictly greater than instead of greater than or equal to, allowing one extra call."
+      ]
+    },
+    {
+      "repo": "h08_stale_user",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 4.4,
+      "explanations": [
+        "The rename_user function updated the store but did not invalidate or update the cached user data."
+      ]
+    },
+    {
+      "repo": "h09_split_bill",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 4.2,
+      "explanations": [
+        "Integer division and modulo arithmetic should be used to distribute the remainder cents correctly among the first people."
+      ]
+    },
+    {
+      "repo": "h10_profile_copy",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 4.0,
+      "explanations": [
+        "The original clone_profile function only performed a shallow copy, leaving nested dictionaries shared between the original and cloned profiles."
+      ]
+    }
+  ]
+}

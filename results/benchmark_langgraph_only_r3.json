@@ -1,0 +1,188 @@
+{
+  "label": "langgraph_only_r3",
+  "model": "gemini-3.5-flash-lite",
+  "results": [
+    {
+      "repo": "01_pricing",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 4.5,
+      "explanations": [
+        "The discount percentage was incorrectly divided by 10 instead of 100."
+      ]
+    },
+    {
+      "repo": "02_inventory",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 5.6,
+      "explanations": [
+        "The condition was checking for quantity less than or equal to minimum instead of strictly less than."
+      ]
+    },
+    {
+      "repo": "03_grades",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 4.0,
+      "explanations": [
+        "The stats.py file had a circular import where it imported itself and contained the wrong function implementation."
+      ]
+    },
+    {
+      "repo": "04_slug",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 4.0,
+      "explanations": [
+        "Replacing all non-alphanumeric sequences with a single hyphen prevents duplicate hyphens when symbols are removed."
+      ]
+    },
+    {
+      "repo": "05_pagination",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 3.7,
+      "explanations": [
+        "The pagination start index was calculated incorrectly by not subtracting 1 from the page number."
+      ]
+    },
+    {
+      "repo": "06_leap_year",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 3.7,
+      "explanations": [
+        "The leap year calculation incorrectly considered century years like 1900 as leap years without checking if they were divisible by 400."
+      ]
+    },
+    {
+      "repo": "07_queue",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 3.4,
+      "explanations": [
+        "Queue.dequeue was popping from the end of the list instead of the beginning, violating FIFO order."
+      ]
+    },
+    {
+      "repo": "08_word_count",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 3.5,
+      "explanations": [
+        "The word count function did not normalize words to lowercase, causing different cases of the same word to be counted separately."
+      ]
+    },
+    {
+      "repo": "09_cart_total",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 4.0,
+      "explanations": [
+        "The Cart.total method iterated only over item keys instead of multiplying each item's price by its stored quantity."
+      ]
+    },
+    {
+      "repo": "10_temperature",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 3.7,
+      "explanations": [
+        "The f_to_c function was incorrectly multiplying by 9 / 5 instead of 5 / 9 when converting Fahrenheit to Celsius."
+      ]
+    },
+    {
+      "repo": "11_email_check",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 4.1,
+      "explanations": [
+        "The email validation function only checked for the presence of an '@' character instead of ensuring a complete domain and local part exist."
+      ]
+    },
+    {
+      "repo": "12_merge_intervals",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 4.1,
+      "explanations": [
+        "The merge function assumed the input intervals were already sorted by start time."
+      ]
+    },
+    {
+      "repo": "13_moving_average",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 3.9,
+      "explanations": [
+        "The range upper bound was exclusive of the last valid starting index, omitting the final window."
+      ]
+    },
+    {
+      "repo": "14_settings",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 3.9,
+      "explanations": [
+        "The boolean check 'config.get(key) or default' incorrectly evaluated 0 to the default value."
+      ]
+    },
+    {
+      "repo": "15_roman",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 4.3,
+      "explanations": [
+        "The numerals list was missing the 900 (CM) mapping, causing 900 to be incorrectly represented as DCCCC or DCD."
+      ]
+    },
+    {
+      "repo": "16_lru_cache",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 4.4,
+      "explanations": [
+        "The get method failed to mark the accessed item as recently used by moving it to the end of the OrderedDict."
+      ]
+    },
+    {
+      "repo": "17_title_case",
+      "outcome": "unfixed",
+      "llm_calls": 3,
+      "seconds": 10.0,
+      "explanations": [
+        "Python's built-in title() method capitalizes every letter following an apostrophe, which is incorrect for title casing.",
+        "The regex incorrectly matched letters after an apostrophe as part of the word continuation and capitalized them.",
+        "The regex was lowercasing group(2) using [A-Za-z]* which re-capitalized letters after apostrophes because the word boundary split 't off."
+      ]
+    },
+    {
+      "repo": "18_csv_line",
+      "outcome": "visible_only",
+      "llm_calls": 1,
+      "seconds": 4.0,
+      "explanations": [
+        "parse_line used a simple comma split instead of a CSV parser that handles quoted values containing commas."
+      ]
+    },
+    {
+      "repo": "19_transfer",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 4.0,
+      "explanations": [
+        "The transfer function was depositing the withdrawn amount back into the source account instead of the target account."
+      ]
+    },
+    {
+      "repo": "20_grid_neighbors",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 3.9,
+      "explanations": [
+        "The boundary check used inclusive inequality instead of strict inequality for the maximum row and column limits."
+      ]
+    }
+  ]
+}

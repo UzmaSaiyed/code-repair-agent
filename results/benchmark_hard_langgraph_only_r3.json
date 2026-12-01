@@ -1,0 +1,96 @@
+{
+  "label": "hard_langgraph_only_r3",
+  "model": "gemini-3.5-flash-lite",
+  "results": [
+    {
+      "repo": "h01_new_items",
+      "outcome": "visible_only",
+      "llm_calls": 1,
+      "seconds": 4.7,
+      "explanations": [
+        "The default mutable argument for tags caused previous lists to be shared and appended repeatedly across function calls."
+      ]
+    },
+    {
+      "repo": "h02_stay_cost",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 4.1,
+      "explanations": [
+        "The cleaning fee was incorrectly multiplied by the number of nights instead of being added as a flat fee."
+      ]
+    },
+    {
+      "repo": "h03_word_wrap",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 5.1,
+      "explanations": [
+        "The word wrapping logic incorrectly stripped leading spaces and appended words without accounting for the separating space in the line length check."
+      ]
+    },
+    {
+      "repo": "h04_interest",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 4.7,
+      "explanations": [
+        "The compound interest calculation was incorrectly applying the interest rate to the initial principal instead of the updated balance each year."
+      ]
+    },
+    {
+      "repo": "h05_scheduler",
+      "outcome": "visible_only",
+      "llm_calls": 1,
+      "seconds": 5.1,
+      "explanations": [
+        "The overlap check incorrectly treated touch-point boundaries as conflicts instead of allowing back-to-back meetings."
+      ]
+    },
+    {
+      "repo": "h06_settings_parser",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 4.5,
+      "explanations": [
+        "The split method was splitting on all equals signs instead of only the first one."
+      ]
+    },
+    {
+      "repo": "h07_rate_limiter",
+      "outcome": "visible_only",
+      "llm_calls": 1,
+      "seconds": 4.5,
+      "explanations": [
+        "The length check used greater than instead of greater than or equal to, allowing one extra call past the limit."
+      ]
+    },
+    {
+      "repo": "h08_stale_user",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 4.2,
+      "explanations": [
+        "The rename_user function did not update the internal cache, causing stale data to be returned by get_user."
+      ]
+    },
+    {
+      "repo": "h09_split_bill",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 4.0,
+      "explanations": [
+        "The function was incorrectly rounding the average share instead of distributing the exact remainder among the first people."
+      ]
+    },
+    {
+      "repo": "h10_profile_copy",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 3.2,
+      "explanations": [
+        "clone_profile used a shallow copy which caused nested dictionaries like prefs to be shared by reference."
+      ]
+    }
+  ]
+}

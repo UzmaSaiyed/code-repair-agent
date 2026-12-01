@@ -17,8 +17,7 @@ class Patch(BaseModel):
     new_content: str = Field(description="The complete new content of that file")
     explanation: str = Field(description="One sentence: what was wrong")
 
-
-def build_prompt(issue: str, test_output: str, files: dict[str, str]) -> str:
+def build_prompt(issue: str, test_output: str, files: dict[str, str], history=None) -> str:
     parts = [
         "You are fixing a bug in a small Python project.",
         f"Issue: {issue}",
@@ -28,6 +27,11 @@ def build_prompt(issue: str, test_output: str, files: dict[str, str]) -> str:
     ]
     for name, text in files.items():
         parts.append(f"--- {name} ---\n{text}")
+    for number, item in enumerate(history or [], start=1):
+        parts.append(
+            f"Earlier attempt {number} changed the code like this: {item['explanation']}\n"
+            f"Result after that attempt:\n{item['result']}"
+        )
     parts.append(
         "Fix the bug in the source code. Do not edit the tests. "
         "Do not special-case the values used in the tests. "
@@ -42,16 +46,15 @@ def get_model():
     llm = ChatGoogleGenerativeAI(
         model=os.environ.get("GEMINI_MODEL", DEFAULT_MODEL),
         google_api_key=os.environ["GEMINI_API_KEY"],
-        temperature=0,
     )
     return llm.with_structured_output(Patch)
 
-
-def propose_patch(project_dir, test_output: str, issue: str) -> Patch:
+def propose_patch(project_dir, test_output: str, issue: str, history=None) -> Patch:
     project = Path(project_dir)
     related = find_related_files(project, test_output, issue)
     files = {item["file"]: (project / item["file"]).read_text(encoding="utf-8") for item in related}
-    return get_model().invoke(build_prompt(issue, test_output, files))
+    return get_model().invoke(build_prompt(issue, test_output, files, history))
+
 
 
 def main() -> None:

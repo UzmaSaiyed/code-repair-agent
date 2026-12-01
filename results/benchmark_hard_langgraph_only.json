@@ -1,0 +1,96 @@
+{
+  "label": "hard_langgraph_only",
+  "model": "gemini-3.5-flash-lite",
+  "results": [
+    {
+      "repo": "h01_new_items",
+      "outcome": "visible_only",
+      "llm_calls": 1,
+      "seconds": 8.7,
+      "explanations": [
+        "Using a mutable default argument caused the same tags list to be shared and appended across multiple function calls."
+      ]
+    },
+    {
+      "repo": "h02_stay_cost",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 3.4,
+      "explanations": [
+        "The cleaning fee was incorrectly multiplied by the number of nights instead of being added only once."
+      ]
+    },
+    {
+      "repo": "h03_word_wrap",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 3.2,
+      "explanations": [
+        "The wrapper failed to correctly account for the separating space when checking the width limit and produced an empty first line when starting."
+      ]
+    },
+    {
+      "repo": "h04_interest",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 3.2,
+      "explanations": [
+        "The compound interest calculation was incorrectly applying the percentage to the initial principal instead of the current balance each year."
+      ]
+    },
+    {
+      "repo": "h05_scheduler",
+      "outcome": "visible_only",
+      "llm_calls": 1,
+      "seconds": 3.3,
+      "explanations": [
+        "The overlaps function incorrectly considered adjacent meetings (where one ends when another starts) as conflicting."
+      ]
+    },
+    {
+      "repo": "h06_settings_parser",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 3.1,
+      "explanations": [
+        "The split method was splitting on all equals signs instead of only the first one."
+      ]
+    },
+    {
+      "repo": "h07_rate_limiter",
+      "outcome": "visible_only",
+      "llm_calls": 1,
+      "seconds": 3.1,
+      "explanations": [
+        "The length check used strictly greater than instead of greater than or equal to, allowing one extra call past the limit."
+      ]
+    },
+    {
+      "repo": "h08_stale_user",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 3.2,
+      "explanations": [
+        "The rename_user function failed to update the user cache after saving the renamed user."
+      ]
+    },
+    {
+      "repo": "h09_split_bill",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 3.4,
+      "explanations": [
+        "The division was using rounding instead of integer division with remainder distribution, causing the sum of splits to not match the total."
+      ]
+    },
+    {
+      "repo": "h10_profile_copy",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 3.4,
+      "explanations": [
+        "clone_profile performed a shallow copy, causing nested dictionaries like prefs to be shared between the original and cloned profiles."
+      ]
+    }
+  ]
+}

@@ -90,6 +90,7 @@ def main() -> None:
     parser.add_argument("--label", required=True, help="name for this run, e.g. langgraph_only")
     parser.add_argument("--only", help="run one repo, e.g. 04_slug")
     parser.add_argument("--pause", type=float, default=3.0, help="seconds to wait between repos")
+    parser.add_argument("--repos-dir", default=str(REPOS_DIR), help="folder with the repos to run")
     args = parser.parse_args()
 
     RESULTS_DIR.mkdir(exist_ok=True)
@@ -98,7 +99,7 @@ def main() -> None:
     saved = json.loads(json_path.read_text(encoding="utf-8"))["results"] if json_path.exists() else []
     results = {item["repo"]: item for item in saved}
 
-    repos = sorted(path for path in REPOS_DIR.iterdir() if path.is_dir())
+    repos = sorted(path for path in Path(args.repos_dir).iterdir() if path.is_dir())
     if args.only:
         repos = [path for path in repos if path.name == args.only]
 

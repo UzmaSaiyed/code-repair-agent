@@ -1,0 +1,106 @@
+{
+  "label": "hard_crew_r1",
+  "model": "gemini-3.5-flash-lite",
+  "results": [
+    {
+      "repo": "h01_new_items",
+      "outcome": "visible_only",
+      "llm_calls": 15,
+      "attempts": 1,
+      "seconds": 20.7,
+      "explanations": [
+        "Replaced the mutable default argument with None and initialized a new list inside the function to prevent state sharing across calls."
+      ]
+    },
+    {
+      "repo": "h02_stay_cost",
+      "outcome": "fixed",
+      "llm_calls": 27,
+      "attempts": 1,
+      "seconds": 76.7,
+      "explanations": [
+        "The cleaning fee was incorrectly included inside the multiplication by the number of nights instead of being added as a flat fee once per stay."
+      ]
+    },
+    {
+      "repo": "h03_word_wrap",
+      "outcome": "fixed",
+      "llm_calls": 30,
+      "attempts": 1,
+      "seconds": 75.9,
+      "explanations": [
+        "The wrap function incorrectly measured line lengths and used .strip(), allowing words to exceed the width limit and mismanaging spaces."
+      ]
+    },
+    {
+      "repo": "h04_interest",
+      "outcome": "fixed",
+      "llm_calls": 27,
+      "attempts": 1,
+      "seconds": 73.8,
+      "explanations": [
+        "The compound interest calculation was incorrectly using the initial principal instead of the updated balance for each year's interest calculation."
+      ]
+    },
+    {
+      "repo": "h05_scheduler",
+      "outcome": "visible_only",
+      "llm_calls": 27,
+      "attempts": 1,
+      "seconds": 73.5,
+      "explanations": [
+        "The interval overlap check used inclusive inequality instead of strict inequality, causing adjacent intervals to incorrectly register as overlapping."
+      ]
+    },
+    {
+      "repo": "h06_settings_parser",
+      "outcome": "fixed",
+      "llm_calls": 21,
+      "attempts": 1,
+      "seconds": 10.7,
+      "explanations": [
+        "Limited string splitting on equals signs to 1 so values can contain equals signs without causing unpacking errors."
+      ]
+    },
+    {
+      "repo": "h07_rate_limiter",
+      "outcome": "visible_only",
+      "llm_calls": 24,
+      "attempts": 1,
+      "seconds": 12.4,
+      "explanations": [
+        "The rate limiter incorrectly allowed limit + 1 calls because it checked if the number of existing calls exceeded the limit before appending the current call instead of checking if it had already reached the limit."
+      ]
+    },
+    {
+      "repo": "h08_stale_user",
+      "outcome": "fixed",
+      "llm_calls": 33,
+      "attempts": 1,
+      "seconds": 84.3,
+      "explanations": [
+        "The rename_user function now updates the in-memory cache with the new user data after saving it, ensuring subsequent calls to get_user return the updated information."
+      ]
+    },
+    {
+      "repo": "h09_split_bill",
+      "outcome": "fixed",
+      "llm_calls": 27,
+      "attempts": 1,
+      "seconds": 74.9,
+      "explanations": [
+        "The function was incorrectly rounding the division and repeating the same share for everyone, leading to a sum that did not match the total cents, which is fixed by distributing any remainder cents to the first few people."
+      ]
+    },
+    {
+      "repo": "h10_profile_copy",
+      "outcome": "fixed",
+      "llm_calls": 27,
+      "attempts": 1,
+      "seconds": 76.3,
+      "explanations": [
+        "Using copy.deepcopy instead of a shallow dict.copy ensures nested dictionaries like prefs are properly duplicated rather than shared by reference."
+      ]
+    }
+  ]
+}

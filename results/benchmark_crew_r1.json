@@ -1,0 +1,206 @@
+{
+  "label": "crew_r1",
+  "model": "gemini-3.5-flash-lite",
+  "results": [
+    {
+      "repo": "01_pricing",
+      "outcome": "fixed",
+      "llm_calls": 21,
+      "attempts": 1,
+      "seconds": 21.5,
+      "explanations": [
+        "The discount percentage calculation incorrectly divided by 10 instead of 100."
+      ]
+    },
+    {
+      "repo": "02_inventory",
+      "outcome": "fixed",
+      "llm_calls": 24,
+      "attempts": 1,
+      "seconds": 15.1,
+      "explanations": [
+        "Changed the condition from less-than-or-equal-to to strictly less-than to correctly identify items that need to be reordered."
+      ]
+    },
+    {
+      "repo": "03_grades",
+      "outcome": "fixed",
+      "llm_calls": 30,
+      "attempts": 1,
+      "seconds": 75.2,
+      "explanations": [
+        "stats.py incorrectly contained a circular import and student_average function instead of the average function."
+      ]
+    },
+    {
+      "repo": "04_slug",
+      "outcome": "fixed",
+      "llm_calls": 27,
+      "attempts": 1,
+      "seconds": 77.6,
+      "explanations": [
+        "Removed non-alphanumeric characters first, collapsed whitespace and hyphens into single hyphens, and stripped any leading or trailing hyphens."
+      ]
+    },
+    {
+      "repo": "05_pagination",
+      "outcome": "fixed",
+      "llm_calls": 27,
+      "attempts": 1,
+      "seconds": 78.1,
+      "explanations": [
+        "Adjusted the starting index calculation to correctly support 1-based page numbering by subtracting 1 from the page number."
+      ]
+    },
+    {
+      "repo": "06_leap_year",
+      "outcome": "fixed",
+      "llm_calls": 18,
+      "attempts": 1,
+      "seconds": 13.2,
+      "explanations": [
+        "Updated is_leap_year to correctly follow the Gregorian calendar leap year rules for century years."
+      ]
+    },
+    {
+      "repo": "07_queue",
+      "outcome": "fixed",
+      "llm_calls": 21,
+      "attempts": 1,
+      "seconds": 12.9,
+      "explanations": [
+        "The dequeue method was incorrectly removing the last element instead of the first element, violating the First-In-First-Out behavior of a queue."
+      ]
+    },
+    {
+      "repo": "08_word_count",
+      "outcome": "fixed",
+      "llm_calls": 27,
+      "attempts": 1,
+      "seconds": 80.3,
+      "explanations": [
+        "The word_count function normalizes words to lowercase so that differently-cased versions of the same word are counted together."
+      ]
+    },
+    {
+      "repo": "09_cart_total",
+      "outcome": "fixed",
+      "llm_calls": 30,
+      "attempts": 1,
+      "seconds": 79.0,
+      "explanations": [
+        "The total method was updated to multiply each item's price by its corresponding quantity in the cart."
+      ]
+    },
+    {
+      "repo": "10_temperature",
+      "outcome": "fixed",
+      "llm_calls": 27,
+      "attempts": 1,
+      "seconds": 77.0,
+      "explanations": [
+        "The f_to_c function was incorrectly multiplying by 9 / 5 instead of 5 / 9 when converting Fahrenheit to Celsius."
+      ]
+    },
+    {
+      "repo": "11_email_check",
+      "outcome": "visible_only",
+      "llm_calls": 27,
+      "attempts": 1,
+      "seconds": 76.2,
+      "explanations": [
+        "The function incorrectly accepted emails missing either the local part or the domain part, so it now validates that non-empty strings exist on both sides of the '@' symbol."
+      ]
+    },
+    {
+      "repo": "12_merge_intervals",
+      "outcome": "fixed",
+      "llm_calls": 18,
+      "attempts": 1,
+      "seconds": 11.9,
+      "explanations": [
+        "The intervals are now sorted by their start times before merging to ensure overlapping intervals are correctly combined regardless of input order."
+      ]
+    },
+    {
+      "repo": "13_moving_average",
+      "outcome": "fixed",
+      "llm_calls": 27,
+      "attempts": 1,
+      "seconds": 77.6,
+      "explanations": [
+        "The loop range was incorrect and missed the final window, so it has been updated to include all valid starting indices."
+      ]
+    },
+    {
+      "repo": "14_settings",
+      "outcome": "fixed",
+      "llm_calls": 27,
+      "attempts": 1,
+      "seconds": 78.4,
+      "explanations": [
+        "Using the dictionary .get(key, default) method correctly preserves valid falsy configuration values such as 0 or False instead of incorrectly falling back to the default."
+      ]
+    },
+    {
+      "repo": "15_roman",
+      "outcome": "fixed",
+      "llm_calls": 24,
+      "attempts": 1,
+      "seconds": 14.5,
+      "explanations": [
+        "Added the missing (900, 'CM') numeral mapping to the NUMERALS list to correctly convert numbers like 900 and 1994."
+      ]
+    },
+    {
+      "repo": "16_lru_cache",
+      "outcome": "fixed",
+      "llm_calls": 18,
+      "attempts": 1,
+      "seconds": 13.8,
+      "explanations": [
+        "Accessed items via get() were not moved to the end of the OrderedDict, failing to update their recency status for LRU eviction."
+      ]
+    },
+    {
+      "repo": "17_title_case",
+      "outcome": "visible_only",
+      "llm_calls": 24,
+      "attempts": 1,
+      "seconds": 18.8,
+      "explanations": [
+        "Python's built-in title() method incorrectly capitalizes letters following apostrophes in contractions, so a regex-based approach preserving the original casing after the first letter is used."
+      ]
+    },
+    {
+      "repo": "18_csv_line",
+      "outcome": "fixed",
+      "llm_calls": 30,
+      "attempts": 1,
+      "seconds": 79.7,
+      "explanations": [
+        "The function used simple string splitting which incorrectly split on commas within quoted values, so we switched to using Python's csv module to properly parse comma-separated values with quote support."
+      ]
+    },
+    {
+      "repo": "19_transfer",
+      "outcome": "fixed",
+      "llm_calls": 15,
+      "attempts": 1,
+      "seconds": 11.4,
+      "explanations": [
+        "The transfer function incorrectly deposited money back into the source account instead of the target account."
+      ]
+    },
+    {
+      "repo": "20_grid_neighbors",
+      "outcome": "fixed",
+      "llm_calls": 27,
+      "attempts": 1,
+      "seconds": 77.4,
+      "explanations": [
+        "The boundary checks were incorrectly using inclusive comparisons (<=) instead of strict inequality (<) for the grid dimensions."
+      ]
+    }
+  ]
+}

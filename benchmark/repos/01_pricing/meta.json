@@ -1,0 +1,3 @@
+{
+  "issue": "apply_discount returns the wrong price. A 10 percent discount on 200 should give 180."
+}

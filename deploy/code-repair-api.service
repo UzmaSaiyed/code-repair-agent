@@ -1,0 +1,14 @@
+[Unit]
+Description=Code repair agent API
+After=network.target docker.service
+Requires=docker.service
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/code-repair-agent
+EnvironmentFile=/etc/code-repair.env
+ExecStart=/home/ubuntu/code-repair-agent/venv/bin/uvicorn src.api:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

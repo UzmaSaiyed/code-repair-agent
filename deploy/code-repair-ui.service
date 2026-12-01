@@ -1,0 +1,13 @@
+[Unit]
+Description=Code repair agent Streamlit page
+After=code-repair-api.service
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/code-repair-agent
+EnvironmentFile=/etc/code-repair.env
+ExecStart=/home/ubuntu/code-repair-agent/venv/bin/streamlit run ui/streamlit_app.py --server.address 127.0.0.1 --server.port 8501 --server.headless true
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

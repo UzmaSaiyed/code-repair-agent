@@ -1,0 +1,1 @@
+{"issue": "Asking for the average of a student who has no grades crashes. It should return 0.0."}

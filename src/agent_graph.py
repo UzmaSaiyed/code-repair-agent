@@ -21,6 +21,8 @@ class RepairState(TypedDict):
     attempt: int
     max_attempts: int
     require_approval: bool
+    use_crew: bool
+    llm_requests: int
     patch: dict
     history: list
     status: str
@@ -39,11 +41,19 @@ def setup(state: RepairState) -> dict:
         "status": "already_passing" if run.passed else "started",
     }
 
-
 def propose(state: RepairState) -> dict:
-    patch = propose_patch(state["work_dir"], state["test_output"], state["issue"], state["history"])
-    return {"patch": patch.model_dump(), "attempt": state["attempt"] + 1}
+    args = (state["work_dir"], state["test_output"], state["issue"], state["history"])
+    if state["use_crew"]:
+        from src.crew_patcher import propose_with_crew
 
+        patch, requests = propose_with_crew(*args)
+    else:
+        patch, requests = propose_patch(*args), 1
+    return {
+        "patch": patch.model_dump(),
+        "attempt": state["attempt"] + 1,
+        "llm_requests": state["llm_requests"] + requests,
+    }
 
 def approve(state: RepairState) -> dict:
     if not state["require_approval"]:
@@ -96,27 +106,29 @@ def build_graph():
     graph.add_conditional_edges("apply_and_test", after_test, ["propose", END])
     return graph.compile(checkpointer=MemorySaver())
 
-
-def start_state(repo_dir, max_attempts: int, require_approval: bool) -> dict:
+def start_state(repo_dir, max_attempts: int, require_approval: bool, use_crew: bool = False) -> dict:
     return {
         "repo_dir": str(repo_dir),
         "attempt": 0,
         "max_attempts": max_attempts,
         "require_approval": require_approval,
+        "use_crew": use_crew,
+        "llm_requests": 0,
         "history": [],
         "status": "started",
     }
 
 
-def run_graph(repo_dir, max_attempts: int = 3, require_approval: bool = False, ask=None) -> dict:
+def run_graph(repo_dir, max_attempts: int = 3, require_approval: bool = False, ask=None, use_crew: bool = False) -> dict:
     """Run the repair graph. If approval is on, ask(patch) -> bool decides each patch."""
     graph = build_graph()
     config = {"configurable": {"thread_id": Path(repo_dir).name}}
-    result = graph.invoke(start_state(repo_dir, max_attempts, require_approval), config)
+    result = graph.invoke(start_state(repo_dir, max_attempts, require_approval, use_crew), config)
     while "__interrupt__" in result:
         patch = result["__interrupt__"][0].value
         result = graph.invoke(Command(resume=bool(ask(patch))), config)
     return result
+
 
 
 def ask_in_terminal(patch: dict) -> bool:
@@ -129,10 +141,11 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("repo_dir", help="folder with project/ and meta.json")
     parser.add_argument("--approve", action="store_true", help="ask before applying each patch")
+    parser.add_argument("--crew", action="store_true", help="use the CrewAI crew to write each patch")
     args = parser.parse_args()
 
-    result = run_graph(args.repo_dir, require_approval=args.approve, ask=ask_in_terminal)
-    print("status:", result["status"], "| attempts:", result["attempt"])
+    result = run_graph(args.repo_dir, require_approval=args.approve, ask=ask_in_terminal, use_crew=args.crew)
+    print("status:", result["status"], "| attempts:", result["attempt"], "| LLM requests:", result["llm_requests"])
     for number, item in enumerate(result["history"], start=1):
         print(f"attempt {number}: {item['explanation']}")
 

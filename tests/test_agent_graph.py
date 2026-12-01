@@ -62,3 +62,18 @@ def test_graph_applies_an_approved_patch(tmp_path, monkeypatch):
     monkeypatch.setattr(graph_module, "propose_patch", fake_patches("fixed\n"))
     result = graph_module.run_graph(repo, require_approval=True, ask=lambda patch: True)
     assert result["status"] == "fixed"
+
+
+def test_graph_uses_the_crew_when_asked(tmp_path, monkeypatch):
+    import src.crew_patcher as crew_module
+
+    repo = make_repo(tmp_path, monkeypatch)
+    monkeypatch.setattr(graph_module, "run_tests", fake_tests)
+    monkeypatch.setattr(
+        crew_module,
+        "propose_with_crew",
+        lambda *args: (Patch(file="pricing.py", new_content="fixed\n", explanation="crew"), 7),
+    )
+    result = graph_module.run_graph(repo, use_crew=True)
+    assert result["status"] == "fixed"
+    assert result["llm_requests"] == 7

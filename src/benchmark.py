@@ -31,9 +31,9 @@ def hidden_tests_pass(work_dir: Path, repo: Path) -> bool:
     return run_tests(check).passed
 
 
-def run_one(repo: Path) -> dict:
+def run_one(repo: Path, use_crew: bool = False) -> dict:
     started = time.time()
-    result = run_graph(repo)
+    result = run_graph(repo, use_crew=use_crew)
     seconds = round(time.time() - started, 1)
     hidden = False
     if result["status"] == "fixed":
@@ -41,7 +41,8 @@ def run_one(repo: Path) -> dict:
     return {
         "repo": repo.name,
         "outcome": classify(result["status"], hidden),
-        "llm_calls": result["attempt"],
+        "llm_calls": result["llm_requests"],
+        "attempts": result["attempt"],
         "seconds": seconds,
         "explanations": [item["explanation"] for item in result["history"]],
     }
@@ -91,6 +92,7 @@ def main() -> None:
     parser.add_argument("--only", help="run one repo, e.g. 04_slug")
     parser.add_argument("--pause", type=float, default=3.0, help="seconds to wait between repos")
     parser.add_argument("--repos-dir", default=str(REPOS_DIR), help="folder with the repos to run")
+    parser.add_argument("--crew", action="store_true", help="use the CrewAI crew to write patches")
     args = parser.parse_args()
 
     RESULTS_DIR.mkdir(exist_ok=True)
@@ -108,7 +110,7 @@ def main() -> None:
             continue
         print(f"running {repo.name} ...", flush=True)
         try:
-            results[repo.name] = run_one(repo)
+            results[repo.name] = run_one(repo, args.crew)
         except Exception as error:
             results[repo.name] = {
                 "repo": repo.name, "outcome": "error", "llm_calls": 0, "seconds": 0,

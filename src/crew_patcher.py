@@ -4,6 +4,7 @@ os.environ.setdefault("CREWAI_DISABLE_TELEMETRY", "true")
 os.environ.setdefault("OTEL_SDK_DISABLED", "true")
 
 import shutil
+import logging
 from pathlib import Path
 
 from crewai import LLM, Agent, Crew, Process, Task
@@ -13,7 +14,7 @@ from src import repair
 from src.locator import find_related_files, source_files
 from src.patcher import DEFAULT_MODEL, Patch
 from src.sandbox import run_tests
-
+logging.getLogger("crewai.llms.base_llm").setLevel(logging.ERROR)
 
 def make_tools(project_dir):
     """Tools the agents may use. All of them stay inside the project folder."""
@@ -62,12 +63,15 @@ def make_llm() -> LLM:
     model = os.environ.get("GEMINI_MODEL", DEFAULT_MODEL)
     return LLM(model=f"gemini/{model}", api_key=os.environ["GEMINI_API_KEY"])
 
-
 def build_crew(project_dir, test_output: str, issue: str, history: list) -> tuple[Crew, Task, Task]:
     list_files, read_file, try_patch = make_tools(project_dir)
     llm = make_llm()
     hint = find_related_files(project_dir, test_output, issue)
     hint_text = ", ".join(item["file"] for item in hint) or "none"
+    code_text = "\n\n".join(
+        f"--- {item['file']} ---\n{(Path(project_dir) / item['file']).read_text(encoding='utf-8')}"
+        for item in hint
+    ) or "none"
     earlier = "\n".join(
         f"Attempt {number}: {item['explanation']}\nResult: {item['result']}"
         for number, item in enumerate(history, start=1)
@@ -77,32 +81,35 @@ def build_crew(project_dir, test_output: str, issue: str, history: list) -> tupl
         role="Locator",
         goal="Find which file and which function contain the bug.",
         backstory="You read code carefully and find the real cause of a failing test.",
-        tools=[list_files, read_file], llm=llm, allow_delegation=False, max_iter=6,
+        tools=[list_files, read_file], llm=llm, allow_delegation=False, max_iter=4,
     )
     fixer = Agent(
         role="Fixer",
         goal="Write a correct fix for the bug in the source code.",
         backstory="You fix the cause of the bug, not only the examples in the tests.",
-        tools=[read_file], llm=llm, allow_delegation=False, max_iter=6,
+        tools=[read_file], llm=llm, allow_delegation=False, max_iter=4,
     )
     reviewer = Agent(
         role="Reviewer",
         goal="Check the fix against edge cases before it is accepted.",
         backstory="You write extra pytest tests for the behaviour the issue describes, run them, and improve the fix.",
-        tools=[read_file, try_patch], llm=llm, allow_delegation=False, max_iter=8,
+        tools=[read_file, try_patch], llm=llm, allow_delegation=False, max_iter=6,
     )
 
     locate = Task(
         description=(
             f"Issue: {issue}\n\nFailing test output (end of it):\n{test_output[-2500:]}\n\n"
             f"A simple search suggests these files: {hint_text}. Earlier attempts:\n{earlier}\n\n"
-            "Use your tools to read the code. Say which file and function contain the bug and what is wrong."
+            f"Contents of those files:\n{code_text}\n\n"
+            "Only use your tools if you need another file. "
+            "Say which file and function contain the bug and what is wrong."
         ),
         expected_output="The file, the function, and one or two sentences on the cause.",
         agent=locator,
     )
     fix = Task(
         description=(
+            f"Contents of the likely files:\n{code_text}\n\n"
             "Write the fix. Do not edit tests and do not special-case the values used in the tests. "
             "Return the complete new content of the one file you change."
         ),
@@ -123,7 +130,7 @@ def build_crew(project_dir, test_output: str, issue: str, history: list) -> tupl
     )
     crew = Crew(
         agents=[locator, fixer, reviewer], tasks=[locate, fix, review],
-        process=Process.sequential, max_rpm=10, verbose=False,
+        process=Process.sequential, max_rpm=8, verbose=False,
     )
     return crew, fix, review
 

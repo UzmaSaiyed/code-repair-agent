@@ -1,3 +1,4 @@
 pytest
 langchain-google-genai
 langgraph
+crewai

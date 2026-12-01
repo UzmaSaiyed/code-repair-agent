@@ -25,7 +25,7 @@ except httpx.HTTPError:
     st.stop()
 
 repo = st.selectbox("Repo with a failing test", repos)
-use_crew = st.checkbox("Use the CrewAI crew (slow)")
+use_crew = os.environ.get("ENABLE_CREW", "1") == "1" and st.checkbox("Use the CrewAI crew (slow)")
 
 if st.button("Start repair"):
     st.session_state["repair"] = call("POST", "/repairs", json={"repo": repo, "use_crew": use_crew})

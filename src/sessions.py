@@ -24,6 +24,8 @@ class RepairSession:
 
     def __init__(self, repo_dir, use_crew: bool = False, max_attempts: int = 3):
         self.id = uuid4().hex[:8]
+        self.repo_name = Path(repo_dir).name
+        self.use_crew = use_crew
         self.graph = build_graph()
         self.config = {"configurable": {"thread_id": self.id}}
         self.result = self.graph.invoke(start_state(repo_dir, max_attempts, True, use_crew), self.config)

@@ -87,3 +87,15 @@ def test_a_failing_model_call_gives_a_clear_error(tmp_path, monkeypatch):
     assert response.status_code == 502
     assert "quota is used up" in response.json()["detail"]
 
+
+def test_a_finished_repair_is_saved_once_and_a_waiting_one_is_not(tmp_path, monkeypatch):
+    saved = []
+    client = setup_repo(tmp_path, monkeypatch, ["fixed\n"])
+    monkeypatch.setattr(api_module, "save_record", lambda record: saved.append(record))
+    api_module.SAVED.clear()
+    repair_id = client.post("/repairs", json={"repo": "demo"}).json()["id"]
+    assert saved == []
+    client.post(f"/repairs/{repair_id}/decision", json={"approve": True})
+    client.get(f"/repairs/{repair_id}")
+    assert len(saved) == 1
+    assert saved[0]["repo"] == "demo" and saved[0]["status"] == "fixed"

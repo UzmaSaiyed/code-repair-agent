@@ -1,12 +1,18 @@
+import logging
 from pathlib import Path
-
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
 from src.sessions import RepairSession
+from src.aws_secrets import load_gemini_key
+from src.sessions import RepairSession
+from src.storage import make_record, save_record
+
+load_gemini_key()
 
 REPO_FOLDERS = [Path("benchmark") / "repos", Path("benchmark") / "hard_repos"]
 SESSIONS: dict[str, RepairSession] = {}
+SAVED: set[str] = set()
 
 app = FastAPI(title="Code repair agent")
 
@@ -45,6 +51,18 @@ def describe(error: BaseException) -> str:
     return text[:300]
 
 
+def save_if_finished(session: RepairSession) -> dict:
+    """Return the session view. A finished repair is saved once (to S3 on the server)."""
+    view = session.view()
+    if view["status"] != "waiting_for_approval" and session.id not in SAVED:
+        try:
+            save_record(make_record(view, session.repo_name, session.use_crew))
+            SAVED.add(session.id)
+        except Exception:
+            logging.exception("could not save the repair record")
+    return view
+
+
 def get_session(repair_id: str) -> RepairSession:
     if repair_id not in SESSIONS:
         raise HTTPException(status_code=404, detail="unknown repair id")
@@ -73,7 +91,7 @@ def start_repair(request: StartRequest) -> dict:
         raise HTTPException(status_code=502, detail=describe(error))
     
     SESSIONS[session.id] = session
-    return session.view()
+    return save_if_finished(session)
 
 
 @app.get("/repairs/{repair_id}")
@@ -91,7 +109,9 @@ def decide(repair_id: str, decision: Decision) -> dict:
         session.decide(decision.approve)
     except (Exception, SystemExit) as error:
         raise HTTPException(status_code=502, detail=describe(error))
-    return session.view()
+    return save_if_finished(session)
+
+    
 
 
 

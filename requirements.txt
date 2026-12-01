@@ -2,3 +2,7 @@ pytest
 langchain-google-genai
 langgraph
 crewai
+fastapi
+uvicorn
+streamlit
+httpx

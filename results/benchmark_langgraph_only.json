@@ -1,0 +1,186 @@
+{
+  "label": "langgraph_only",
+  "model": "gemini-3.5-flash-lite",
+  "results": [
+    {
+      "repo": "01_pricing",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 9.2,
+      "explanations": [
+        "The discount formula incorrectly divided by 10 instead of 100 to convert the percentage."
+      ]
+    },
+    {
+      "repo": "02_inventory",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 5.8,
+      "explanations": [
+        "The reorder condition incorrectly included items equal to the minimum quantity instead of strictly less than."
+      ]
+    },
+    {
+      "repo": "03_grades",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 3.9,
+      "explanations": [
+        "stats.py was incorrectly importing from itself causing a circular import and missing the average calculation."
+      ]
+    },
+    {
+      "repo": "04_slug",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 3.9,
+      "explanations": [
+        "Symbols like '&' were removed after whitespace replacement, leaving behind double hyphens."
+      ]
+    },
+    {
+      "repo": "05_pagination",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 3.5,
+      "explanations": [
+        "The pagination start index was calculated without subtracting one from the page number, causing page one to start at index three."
+      ]
+    },
+    {
+      "repo": "06_leap_year",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 3.9,
+      "explanations": [
+        "The leap year check was incorrectly returning true for century years not divisible by 400."
+      ]
+    },
+    {
+      "repo": "07_queue",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 3.7,
+      "explanations": [
+        "Queue.dequeue was using pop() without arguments which removes and returns the last item instead of the first item."
+      ]
+    },
+    {
+      "repo": "08_word_count",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 3.9,
+      "explanations": [
+        "The word count logic did not convert words to lowercase before counting them."
+      ]
+    },
+    {
+      "repo": "09_cart_total",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 3.7,
+      "explanations": [
+        "The Cart total calculation was iterating over items instead of multiplying each item's price by its quantity."
+      ]
+    },
+    {
+      "repo": "10_temperature",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 3.4,
+      "explanations": [
+        "The f_to_c function was incorrectly multiplying by 9 / 5 instead of 5 / 9."
+      ]
+    },
+    {
+      "repo": "11_email_check",
+      "outcome": "visible_only",
+      "llm_calls": 1,
+      "seconds": 3.6,
+      "explanations": [
+        "The email validation function only checked for the presence of the '@' character instead of validating the local part and domain."
+      ]
+    },
+    {
+      "repo": "12_merge_intervals",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 3.7,
+      "explanations": [
+        "The merge function assumed the input intervals were already sorted by their start values."
+      ]
+    },
+    {
+      "repo": "13_moving_average",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 4.0,
+      "explanations": [
+        "The loop range was stopping one iteration short by omitting + 1, thereby missing the final window."
+      ]
+    },
+    {
+      "repo": "14_settings",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 4.2,
+      "explanations": [
+        "Using 'or' treated integer 0 as falsy and incorrectly returned the default value."
+      ]
+    },
+    {
+      "repo": "15_roman",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 3.9,
+      "explanations": [
+        "The NUMERALS list was missing the 900 (CM) entry, which caused 1994 to be incorrectly converted to MDCDXCIV instead of MCMXCIV."
+      ]
+    },
+    {
+      "repo": "16_lru_cache",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 3.8,
+      "explanations": [
+        "The get method failed to mark the accessed item as recently used by moving it to the end of the OrderedDict."
+      ]
+    },
+    {
+      "repo": "17_title_case",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 3.5,
+      "explanations": [
+        "Python's built-in string title() method incorrectly capitalizes letters immediately following apostrophes."
+      ]
+    },
+    {
+      "repo": "18_csv_line",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 3.8,
+      "explanations": [
+        "The parser was simply splitting on commas without respecting quoted substrings."
+      ]
+    },
+    {
+      "repo": "19_transfer",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 3.6,
+      "explanations": [
+        "The transfer function was incorrectly depositing the amount back into the source account instead of the target account."
+      ]
+    },
+    {
+      "repo": "20_grid_neighbors",
+      "outcome": "fixed",
+      "llm_calls": 1,
+      "seconds": 7.3,
+      "explanations": [
+        "The boundary check used inclusive inequalities instead of strict inequalities for the maximum rows and columns."
+      ]
+    }
+  ]
+}

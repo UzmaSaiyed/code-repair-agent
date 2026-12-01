@@ -37,6 +37,14 @@ def find_repo(name: str) -> Path | None:
     return None
 
 
+def describe(error: BaseException) -> str:
+    """A short message for the page. Quota problems are named plainly."""
+    text = f"{type(error).__name__}: {str(error)}"
+    if "RESOURCE_EXHAUSTED" in text or "429" in text:
+        return "The Gemini quota is used up (per minute or per day). Try again later."
+    return text[:300]
+
+
 def get_session(repair_id: str) -> RepairSession:
     if repair_id not in SESSIONS:
         raise HTTPException(status_code=404, detail="unknown repair id")
@@ -46,6 +54,7 @@ def get_session(repair_id: str) -> RepairSession:
 @app.get("/health")
 def health() -> dict:
     return {"ok": True}
+
 
 
 @app.get("/repos")
@@ -58,7 +67,11 @@ def start_repair(request: StartRequest) -> dict:
     repo = find_repo(request.repo)
     if repo is None:
         raise HTTPException(status_code=404, detail="unknown repo")
-    session = RepairSession(repo, use_crew=request.use_crew)
+    try:
+        session = RepairSession(repo, use_crew=request.use_crew)
+    except (Exception, SystemExit) as error:
+        raise HTTPException(status_code=502, detail=describe(error))
+    
     SESSIONS[session.id] = session
     return session.view()
 
@@ -68,10 +81,18 @@ def read_repair(repair_id: str) -> dict:
     return get_session(repair_id).view()
 
 
+
 @app.post("/repairs/{repair_id}/decision")
 def decide(repair_id: str, decision: Decision) -> dict:
     session = get_session(repair_id)
     if not session.waiting:
         raise HTTPException(status_code=409, detail="this repair is not waiting for a decision")
-    session.decide(decision.approve)
+    try:
+        session.decide(decision.approve)
+    except (Exception, SystemExit) as error:
+        raise HTTPException(status_code=502, detail=describe(error))
     return session.view()
+
+
+
+

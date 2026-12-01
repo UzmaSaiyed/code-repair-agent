@@ -74,3 +74,16 @@ def test_bad_requests_are_refused(tmp_path, monkeypatch):
     repair_id = client.post("/repairs", json={"repo": "demo"}).json()["id"]
     client.post(f"/repairs/{repair_id}/decision", json={"approve": True})
     assert client.post(f"/repairs/{repair_id}/decision", json={"approve": True}).status_code == 409
+
+
+def test_a_failing_model_call_gives_a_clear_error(tmp_path, monkeypatch):
+    client = setup_repo(tmp_path, monkeypatch, [])
+
+    def broken(*args, **kwargs):
+        raise RuntimeError("429 RESOURCE_EXHAUSTED per day")
+
+    monkeypatch.setattr(graph_module, "propose_patch", broken)
+    response = client.post("/repairs", json={"repo": "demo"})
+    assert response.status_code == 502
+    assert "quota is used up" in response.json()["detail"]
+

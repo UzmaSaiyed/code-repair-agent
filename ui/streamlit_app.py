@@ -7,12 +7,16 @@ API = os.environ.get("API_URL", "http://localhost:8000")
 
 st.title("Code repair agent")
 
-
 def call(method: str, path: str, **kwargs):
     response = httpx.request(method, f"{API}{path}", timeout=300, **kwargs)
-    response.raise_for_status()
+    if response.status_code >= 400:
+        try:
+            detail = response.json().get("detail", response.text)
+        except ValueError:
+            detail = response.text
+        st.error(f"The service returned an error: {detail}")
+        st.stop()
     return response.json()
-
 
 try:
     repos = call("GET", "/repos")

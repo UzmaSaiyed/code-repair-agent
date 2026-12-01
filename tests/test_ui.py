@@ -12,11 +12,10 @@ WAITING = {
 
 
 class FakeResponse:
-    def __init__(self, data):
+    def __init__(self, data, status_code=200):
         self.data = data
-
-    def raise_for_status(self):
-        pass
+        self.status_code = status_code
+        self.text = str(data)
 
     def json(self):
         return self.data
@@ -34,3 +33,20 @@ def test_page_shows_the_patch_and_approval_buttons(monkeypatch):
     assert not app.exception
     assert "waiting_for_approval" in app.markdown[0].value
     assert [button.label for button in app.button] == ["Start repair", "Approve and run tests", "Reject"]
+
+
+def test_page_shows_the_reason_when_the_service_fails(monkeypatch):
+    import httpx
+
+    def fake_request(method, url, **kwargs):
+        if url.endswith("/repos"):
+            return FakeResponse(["demo"])
+        return FakeResponse({"detail": "The Gemini quota is used up"}, status_code=502)
+
+    monkeypatch.setattr(httpx, "request", fake_request)
+    app = AppTest.from_file(APP).run(timeout=30)
+    app.button[0].click().run(timeout=30)
+    assert "quota is used up" in app.error[0].value
+
+
+

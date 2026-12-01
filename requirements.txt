@@ -1,1 +1,2 @@
 pytest
+langchain-google-genai
